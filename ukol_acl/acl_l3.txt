@@ -1,0 +1,20 @@
+enable
+configure terminal
+ip access-list extended VLAN10_IN
+deny ip 192.168.100.0 0.0.0.255 192.168.101.0 0.0.0.255
+permit ip any any
+exit
+interface vlan 10
+ip access-group VLAN10_IN in
+exit
+ip access-list extended VLAN30_IN
+deny icmp 192.168.102.0 0.0.0.255 192.168.101.0 0.0.0.255 echo
+permit ip any any
+exit
+interface vlan 30
+ip access-group VLAN30_IN in
+end
+wr
+
+
+show access-lists

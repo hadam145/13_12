@@ -1,0 +1,24 @@
+enable
+conf t
+hostname R1
+ipv6 unicast-routing
+ipv6 router ospf 1
+router-id 1.1.1.1
+exit
+interface g0/0
+ipv6 address 2001:db8:1::1/64
+no shutdown
+ipv6 ospf 1 area 0
+exit
+interface g0/1
+ipv6 address 2001:db8:2::1/64
+no shutdown
+ipv6 ospf 1 area 0
+exit
+interface g0/2
+ipv6 address 2001:db8:10::1/64
+no shutdown
+ipv6 ospf 1 area 0
+exit
+end
+wr
